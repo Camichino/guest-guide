@@ -875,6 +875,11 @@ function go(id) {
   if (id === 'local') setTimeout(initLeafletMap, 80);
 }
 
+// Deep links: ?section=local or #local opens that section directly
+// (the TV Neighborhood Guide QR uses ?section=local).
+const startSection = params.get('section') || window.location.hash.replace('#', '');
+if (startSection && TITLES[startSection] && startSection !== 'home') go(startSection);
+
 // ── NAV DRAWER ──
 function toggleNav() { document.getElementById('navDrawer').classList.toggle('open'); document.getElementById('navOverlay').classList.toggle('open'); }
 function closeNav() { document.getElementById('navDrawer').classList.remove('open'); document.getElementById('navOverlay').classList.remove('open'); }
